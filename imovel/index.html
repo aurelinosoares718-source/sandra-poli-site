@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Imóvel de alto padrão com Sandra Poli, corretora e advogada em Indaiatuba.">
+<title>Imóvel | Sandra Poli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D4CEC7;--bg2:#E7E3DD;--card:#F3F0EB;--ink:#2B2420;--mute:#554A42;--accent:#8C6D53;--line:rgba(43,36,32,.16);--ser:"Playfair Display","Bodoni MT",Didot,Georgia,serif;--san:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--san);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--ser);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em}
+.eyebrow{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--accent)}
+.logo{font-family:var(--ser);font-size:26px;font-weight:600;line-height:1;color:var(--ink);text-decoration:none}
+.logo small{display:block;font-family:var(--san);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--mute);margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--accent);color:#fff;text-decoration:none;font:600 12.5px var(--san);letter-spacing:.22em;text-transform:uppercase;padding:20px 36px;border:1px solid var(--accent);cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(.9);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.fade{animation:fd 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes fd{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+footer{border-top:1px solid var(--line);padding:30px 22px 40px;font-size:13px;color:var(--mute);text-align:center;margin-top:80px}
+
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px}
+.bk{font:600 11px var(--san);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:12px 16px}
+.ld{max-width:1180px;margin:60px auto;padding:0 22px;color:var(--mute)}
+.dt{display:grid;gap:36px;max-width:1180px;margin:0 auto;padding:12px 22px 0}
+.cr{position:relative;overflow:hidden;background:var(--bg2)}
+.cs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cs::-webkit-scrollbar{display:none}
+.cs img,.cs .ph{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;background:var(--bg2)}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:rgba(243,240,235,.92);color:#2B2420;font-size:24px;line-height:1;cursor:pointer}
+.ar.l{left:10px}.ar.r{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}.dots i.on{background:#fff}
+.stt{position:absolute;left:12px;top:12px;background:var(--accent);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px}
+h1{font-size:clamp(32px,7vw,54px);font-weight:700}
+.loc{color:var(--mute);margin:12px 0 0}
+.pr{font-family:var(--ser);font-size:clamp(34px,6vw,46px);font-weight:700;color:var(--accent);margin:22px 0 4px;line-height:1.1}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+.sp div{background:var(--card);padding:16px}
+.sp b{display:block;font-family:var(--ser);font-size:26px;font-weight:600;line-height:1.1}
+.sp span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}
+.tg span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--accent);color:var(--mute);padding:6px 10px}
+.ds{color:var(--mute);margin:0 0 28px;white-space:pre-line}
+.ac{display:grid;gap:12px}
+.cp{background:none;border:0;font:600 11.5px var(--san);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0}
+@media (min-width:900px){.dt{grid-template-columns:1.05fr .95fr;gap:72px;align-items:start}.cr{position:sticky;top:20px}.ac{grid-template-columns:1fr 1fr}.ac .cp{grid-column:1/-1;text-align:left}}
+</style>
+</head>
+<body>
+<header class="hd"><a class="logo" href="../">Sandra Poli<small>Corretora · Advogada</small></a><a class="bk" href="../#portfolio">← Portfólio</a></header>
+<main id="app"><p class="ld">Carregando imóvel…</p></main>
+<footer>Sandra Poli · Corretora de imóveis · <b>CRECI 127.311</b> · Indaiatuba, SP</footer>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var C=window.SP_CONFIG||{},app=document.getElementById('app'),NUM=C.WHATSAPP||'5511960850100';
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function money(v){return v!=null&&Number(v)>0?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(Number(v)):'Sob consulta'}
+function nf(){app.textContent='';var d=mk('div','ld fade');d.appendChild(mk('p','eyebrow','Imóvel não encontrado'));d.appendChild(mk('h1','','Este imóvel não está mais disponível.'));var p=mk('p','',' ');p.style.margin='22px 0 28px';p.textContent='Fale com a Sandra para conhecer opções semelhantes, reservadas para o seu perfil.';d.appendChild(p);var a=mk('a','btn','Ver portfólio completo');a.href='../#portfolio-completo';d.appendChild(a);app.appendChild(d)}
+function view(i){
+var url=location.origin+location.pathname+'?c='+encodeURIComponent(i.codigo);
+var lc=[i.condominio,i.bairro,i.cidade].filter(Boolean).join(' · ');
+document.title=(i.titulo||'Imóvel')+' | Sandra Poli';
+var md=document.querySelector('meta[name=description]');if(md)md.content=(i.titulo||'')+(lc?' em '+lc:'')+'. '+money(i.preco);
+app.textContent='';var w=mk('div','dt');
+var cr=mk('div','cr fade'),cs=mk('div','cs'),fs=i.fotos||[],dots=[];
+if(!fs.length)cs.appendChild(mk('div','ph'));
+fs.forEach(function(s){var m=mk('img');m.src=s;m.alt=i.titulo||'Imóvel';cs.appendChild(m)});
+cr.appendChild(cs);if(i.status==='Reservado')cr.appendChild(mk('span','stt','Reservado'));
+if(fs.length>1){var l=mk('button','ar l','‹'),r=mk('button','ar r','›'),dt=mk('div','dots');l.type=r.type='button';l.setAttribute('aria-label','Foto anterior');r.setAttribute('aria-label','Próxima foto');
+l.onclick=function(){cs.scrollBy({left:-cs.clientWidth,behavior:'smooth'})};r.onclick=function(){cs.scrollBy({left:cs.clientWidth,behavior:'smooth'})};
+fs.forEach(function(x,k){var d=mk('i',k?'':'on');dots.push(d);dt.appendChild(d)});
+cs.addEventListener('scroll',function(){var k=Math.round(cs.scrollLeft/(cs.clientWidth||1));dots.forEach(function(d,m){d.className=m===k?'on':''})},{passive:true});
+cr.appendChild(l);cr.appendChild(r);cr.appendChild(dt)}
+w.appendChild(cr);
+var inf=mk('div','fade');inf.style.animationDelay='.15s';
+inf.appendChild(mk('p','eyebrow','Código '+i.codigo+(i.tipo?' · '+i.tipo:'')));
+inf.appendChild(mk('h1','',i.titulo||'Imóvel'));
+if(lc)inf.appendChild(mk('p','loc',lc));
+inf.appendChild(mk('p','pr',money(i.preco)));
+var cells=[[i.area,'m² construídos'],[i.terreno,'m² de terreno'],[i.quartos,'quartos'],[i.suites,'suítes'],[i.banheiros,'banheiros'],[i.vagas,'vagas']].filter(function(c){return c[0]!=null&&Number(c[0])>0});
+if(cells.length){var sp=mk('div','sp');cells.forEach(function(c){var d=mk('div');d.appendChild(mk('b','',String(Number(c[0]))));d.appendChild(mk('span','',c[1]));sp.appendChild(d)});inf.appendChild(sp)}
+var tg=[i.tipo].concat(i.tags||[]).concat(i.piscina?['Piscina']:[]).filter(function(v,k,a){return v&&a.indexOf(v)===k});
+if(tg.length){var t=mk('div','tg');tg.forEach(function(x){t.appendChild(mk('span','',x))});inf.appendChild(t)}
+if(i.descricao)inf.appendChild(mk('p','ds',i.descricao));
+var ac=mk('div','ac');
+var a1=mk('a','btn','Falar com a Sandra');a1.target='_blank';a1.rel='noopener';
+a1.href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Olá, Sandra! Tenho interesse no imóvel código '+i.codigo+' ('+(i.titulo||'')+')'+(lc?' em '+lc:'')+'.\n'+url);
+var a2=mk('a','btn ghost','Compartilhar no WhatsApp');a2.target='_blank';a2.rel='noopener';
+a2.href='https://wa.me/?text='+encodeURIComponent('Confira este imóvel: '+(i.titulo||'')+(lc?' — '+lc:'')+' — '+money(i.preco)+'\n'+url);
+var cp=mk('button','cp','Copiar link do imóvel');cp.type='button';
+cp.onclick=function(){try{navigator.clipboard.writeText(url).then(function(){cp.textContent='Link copiado'})}catch(e){cp.textContent=url}};
+ac.appendChild(a1);ac.appendChild(a2);ac.appendChild(cp);inf.appendChild(ac);
+w.appendChild(inf);app.appendChild(w)}
+var code=(new URLSearchParams(location.search).get('c')||'').trim();
+if(!code||!window.supabase||!C.SUPABASE_URL||/SEU-PROJETO/.test(C.SUPABASE_URL)){nf();return}
+supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY).from('imoveis').select('*').eq('codigo',code).maybeSingle().then(function(r){if(r.error||!r.data)nf();else view(r.data)}).catch(nf);
+})();
+</script>
+</body>
+</html>

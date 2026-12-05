@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel | Sandra Poli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D4CEC7;--bg2:#E7E3DD;--card:#F3F0EB;--ink:#2B2420;--mute:#554A42;--accent:#8C6D53;--line:rgba(43,36,32,.16);--ser:"Playfair Display","Bodoni MT",Didot,Georgia,serif;--san:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--san);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--ser);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em}
+.eyebrow{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--accent)}
+.logo{font-family:var(--ser);font-size:26px;font-weight:600;line-height:1;color:var(--ink);text-decoration:none}
+.logo small{display:block;font-family:var(--san);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--mute);margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--accent);color:#fff;text-decoration:none;font:600 12.5px var(--san);letter-spacing:.22em;text-transform:uppercase;padding:20px 36px;border:1px solid var(--accent);cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(.9);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.fade{animation:fd 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes fd{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+footer{border-top:1px solid var(--line);padding:30px 22px 40px;font-size:13px;color:var(--mute);text-align:center;margin-top:80px}
+
+.w{max-width:1080px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 100px}
+.cen{max-width:440px;margin:0 auto;padding:12vh 22px}
+h2{font-size:32px}
+input,select,textarea{font:inherit;font-size:14.5px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;border-radius:0}
+textarea{min-height:90px;resize:vertical}
+label{font-size:12px;color:var(--mute);display:block}
+.f1{margin:0 0 14px}
+.bt{font:600 11.5px var(--san);letter-spacing:.12em;text-transform:uppercase;padding:11px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.bt.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.hb{display:flex;gap:8px;flex-wrap:wrap}
+.msg{font-size:13.5px;color:var(--mute);margin:8px 0 0;min-height:20px}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.ck input{width:auto}
+.row{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;align-items:center}
+.row img{width:64px;height:80px;object-fit:cover;background:var(--bg2)}
+.row b{font-family:var(--ser);font-size:19px;font-weight:600}
+.row small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.rc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rc select{width:auto}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--card);border:1px solid var(--line);padding:18px;margin:16px 0}
+.fm .w2{grid-column:1/-1}
+.th{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.th button{font:600 10px var(--san);padding:5px 7px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+.lk{font-size:13px;color:var(--mute);margin-top:14px}
+.lk a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="app"><div class="cen"><p class="msg">Carregando…</p></div></div>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var C=window.SP_CONFIG||{},app=document.getElementById('app');
+var TIPOS=['Casa em condomínio','Terreno ou loteamento','Apartamento','Imóvel de leilão','Outro'],STS=['Disponível','Reservado','Vendido'],NUM=C.WHATSAPP||'5511960850100';
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function opt(sel,vals,first){if(first!=null){var o=mk('option','',first);o.value='';sel.appendChild(o)}vals.forEach(function(v){var o=mk('option','',v);o.value=v;sel.appendChild(o)})}
+function num(v){var n=parseInt(String(v).replace(/\D/g,''),10);return isNaN(n)?'':n}
+function uniq(a){var o=[];a.forEach(function(v){if(v&&o.indexOf(v)<0)o.push(v)});return o.sort(function(x,y){return String(x).localeCompare(String(y),'pt-BR')})}
+function money(v){return v!=null&&Number(v)>0?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(Number(v)):'Sob consulta'}
+function screen(tit,txt){app.textContent='';var d=mk('div','cen fade');d.appendChild(mk('p','eyebrow','Área restrita'));d.appendChild(mk('h2','',tit));var p=mk('p','msg',txt);p.style.margin='16px 0 0';d.appendChild(p);app.appendChild(d);return d}
+if(!window.supabase||!C.SUPABASE_URL||/SEU-PROJETO/.test(C.SUPABASE_URL)){screen('Configuração pendente','Preencha SUPABASE_URL e SUPABASE_ANON_KEY no arquivo config.js.');return}
+var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+var on=false;
+function field(lbl,type,auto){var w=mk('div','f1'),l=mk('label','',lbl),i=mk('input');i.type=type;if(auto)i.autocomplete=auto;w.appendChild(l);l.appendChild(i);return [w,i]}
+function login(){
+on=false;var d=screen('Acesso exclusivo','');var m=d.querySelector('.msg');m.textContent='Entre com a conta da corretora.';
+var e=field('E-mail','email','username'),p=field('Senha','password','current-password');
+d.appendChild(e[0]);d.appendChild(p[0]);
+var b=mk('button','btn','Entrar');b.type='button';b.style.width='100%';d.appendChild(b);
+var r=mk('button','cp','Esqueci minha senha');r.type='button';r.style.cssText='background:none;border:0;margin-top:14px;font:600 11.5px var(--san);letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;cursor:pointer;color:var(--ink)';d.appendChild(r);
+var go=function(){b.disabled=true;m.textContent='Entrando...';sb.auth.signInWithPassword({email:e[1].value.trim(),password:p[1].value}).then(function(x){b.disabled=false;if(x.error)m.textContent='E-mail ou senha incorretos.'})};
+b.onclick=go;p[1].onkeydown=function(ev){if(ev.key==='Enter')go()};
+r.onclick=function(){var v=e[1].value.trim();if(!v){m.textContent='Informe o e-mail e clique novamente.';return}sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+location.pathname}).then(function(){m.textContent='Se o e-mail estiver cadastrado, você receberá o link para redefinir a senha.'})}}
+function recovery(){
+on=false;var d=screen('Nova senha','');var m=d.querySelector('.msg');m.textContent='Defina uma nova senha de acesso (mínimo 8 caracteres).';
+var p=field('Nova senha','password','new-password');d.appendChild(p[0]);
+var b=mk('button','btn','Salvar nova senha');b.type='button';b.style.width='100%';d.appendChild(b);
+b.onclick=function(){sb.auth.updateUser({password:p[1].value}).then(function(x){if(x.error)m.textContent='Não foi possível salvar: '+x.error.message;else{m.textContent='Senha atualizada.';setTimeout(function(){location.href=location.pathname},800)}})}}
+function denied(){
+on=false;var d=screen('Sem permissão','Esta conta não está autorizada a gerenciar o portfólio.');
+var b=mk('button','btn','Sair');b.type='button';b.style.cssText='margin-top:24px';b.onclick=function(){sb.auth.signOut()};d.appendChild(b)}
+function gate(s){
+if(on)return;
+sb.from('admins').select('user_id').eq('user_id',s.user.id).maybeSingle().then(function(r){if(r.error||!r.data){denied();return}on=true;panel(s)})}
+sb.auth.onAuthStateChange(function(ev,s){
+if(ev==='PASSWORD_RECOVERY'){setTimeout(recovery,0);return}
+if(ev==='SIGNED_OUT'){setTimeout(login,0);return}
+if(s&&(ev==='INITIAL_SESSION'||ev==='SIGNED_IN')){setTimeout(function(){gate(s)},0)}
+else if(ev==='INITIAL_SESSION'&&!s){setTimeout(login,0)}});
+function panel(session){
+var S=[],edit=null,isNew=false,F={q:'',cidade:'',bairro:'',cond:'',st:'',qt:'',ba:'',pi:false};
+app.textContent='';var w=mk('div','w');app.appendChild(w);
+function bt(t,c,f){var b=mk('button','bt'+(c?' '+c:''),t);b.type='button';b.onclick=f;return b}
+var hd=mk('div','hd');hd.appendChild(mk('h2','','Painel do portfólio'));
+var hb=mk('div','hb');hb.appendChild(bt('Novo imóvel','',function(){startEdit(null)}));hb.appendChild(bt('Ver site','',function(){window.open('../','_blank')}));hb.appendChild(bt('Sair','',function(){sb.auth.signOut()}));hd.appendChild(hb);w.appendChild(hd);
+var cnt=mk('p','msg'),msg=mk('p','msg');w.appendChild(cnt);w.appendChild(msg);
+var dls={};['cidade','bairro','condominio'].forEach(function(k){dls[k]=mk('datalist');dls[k].id='dl-'+k;w.appendChild(dls[k])});
+var tb=mk('div','tb');w.appendChild(tb);
+var iq=mk('input');iq.type='text';iq.placeholder='Buscar por nome, código ou local';iq.oninput=function(){F.q=iq.value.toLowerCase();list()};tb.appendChild(iq);
+function mkSel(key,first,vals){var s=mk('select');opt(s,vals||[],first);s.onchange=function(){F[key]=s.value;list()};tb.appendChild(s);return s}
+var sCid=mkSel('cidade','Todas as cidades'),sBai=mkSel('bairro','Todos os bairros'),sCon=mkSel('cond','Todos os condomínios'),sSt=mkSel('st','Todos os status',STS),sQt=mkSel('qt','Quartos (mín.)',['1','2','3','4','5']),sBa=mkSel('ba','Banheiros (mín.)',['1','2','3','4','5']);
+var cl=mk('label','ck'),cp=mk('input');cp.type='checkbox';cp.onchange=function(){F.pi=cp.checked;list()};cl.appendChild(cp);cl.appendChild(document.createTextNode('Com piscina'));tb.appendChild(cl);
+var fm=mk('div'),ls=mk('div');w.appendChild(fm);w.appendChild(ls);
+w.appendChild(mk('p','lk','Conectada como '+(session.user.email||'')+'. As alterações são salvas no banco de dados na hora.'));
+function say(t){msg.textContent=t||''}
+function fill(sel,vals,first){var v=sel.value;sel.textContent='';opt(sel,vals,first);sel.value=v;return sel.value}
+function fopts(){
+F.cidade=fill(sCid,uniq(S.map(function(i){return i.cidade})),'Todas as cidades');
+F.bairro=fill(sBai,uniq(S.map(function(i){return i.bairro})),'Todos os bairros');
+F.cond=fill(sCon,uniq(S.map(function(i){return i.condominio})),'Todos os condomínios');
+['cidade','bairro','condominio'].forEach(function(k){dls[k].textContent='';uniq(S.map(function(i){return i[k]})).forEach(function(v){var o=mk('option');o.value=v;dls[k].appendChild(o)})})}
+function link(i){return new URL('../imovel/?c='+encodeURIComponent(i.codigo),location.href).href}
+function pathOf(u){var k='/object/public/imoveis/',x=String(u).indexOf(k);return x<0?null:decodeURIComponent(String(u).slice(x+k.length))}
+function rmFiles(urls){var p=(urls||[]).map(pathOf).filter(Boolean);return p.length?sb.storage.from('imoveis').remove(p):Promise.resolve()}
+function load(){say('Carregando...');return sb.from('imoveis').select('*').order('created_at',{ascending:false}).then(function(r){if(r.error){say('Erro ao carregar: '+r.error.message);return}S=r.data||[];say('');fopts();list()})}
+function list(){
+var n={D:0,R:0,V:0};S.forEach(function(i){if(i.status==='Reservado')n.R++;else if(i.status==='Vendido')n.V++;else n.D++});
+cnt.textContent=S.length+' imóveis · '+n.D+' disponíveis · '+n.R+' reservados · '+n.V+' vendidos';
+ls.textContent='';
+var r=S.filter(function(i){
+var h=((i.titulo||'')+' '+(i.codigo||'')+' '+(i.cidade||'')+' '+(i.bairro||'')+' '+(i.condominio||'')).toLowerCase();
+if(F.q&&h.indexOf(F.q)<0)return false;
+if(F.cidade&&i.cidade!==F.cidade)return false;
+if(F.bairro&&i.bairro!==F.bairro)return false;
+if(F.cond&&i.condominio!==F.cond)return false;
+if(F.st&&i.status!==F.st)return false;
+if(F.qt&&!(i.quartos>=+F.qt))return false;
+if(F.ba&&!(i.banheiros>=+F.ba))return false;
+if(F.pi&&!i.piscina)return false;return true});
+if(!S.length)ls.appendChild(mk('p','msg','Nenhum imóvel cadastrado ainda. Clique em “Novo imóvel” para começar.'));
+else if(!r.length)ls.appendChild(mk('p','msg','Nenhum imóvel encontrado com esses filtros.'));
+r.forEach(function(i){
+var row=mk('div','row'),im=mk('img');im.alt='';if(i.fotos&&i.fotos[0])im.src=i.fotos[0];row.appendChild(im);
+var d=mk('div');d.appendChild(mk('b','',(i.codigo||'')+' · '+(i.titulo||'Sem título')));
+var sp=[i.tipo,[i.condominio,i.bairro,i.cidade].filter(Boolean).join(' · '),money(i.preco),i.area?i.area+' m²':'',i.terreno?i.terreno+' m² terreno':'',i.quartos?i.quartos+' quartos':'',i.banheiros?i.banheiros+' banheiros':'',i.vagas?i.vagas+' vagas':'',i.piscina?'piscina':'',(i.tags||[]).join(', '),(i.fotos||[]).length+' fotos'].filter(Boolean).join(' · ');
+d.appendChild(mk('small','',sp));row.appendChild(d);
+var ac=mk('div','rc'),se=mk('select');opt(se,STS);se.value=i.status||'Disponível';
+se.onchange=function(){sb.from('imoveis').update({status:se.value}).eq('id',i.id).select().single().then(function(x){if(x.error){say('Erro: '+x.error.message);se.value=i.status}else{i.status=x.data.status;say('Status atualizado.');list()}})};
+ac.appendChild(se);
+ac.appendChild(bt('Editar','',function(){startEdit(i)}));
+ac.appendChild(bt('Copiar link','',function(){try{navigator.clipboard.writeText(link(i));say('Link do imóvel copiado.')}catch(e){say(link(i))}}));
+var wa=bt('Enviar no WhatsApp','',function(){window.open('https://wa.me/?text='+encodeURIComponent('Confira este imóvel: '+(i.titulo||'')+' — '+money(i.preco)+'\n'+link(i)),'_blank','noopener')});ac.appendChild(wa);
+var del=bt('Excluir','',function(){
+if(!del.dataset.c){del.dataset.c=1;del.textContent='Confirmar exclusão';setTimeout(function(){del.dataset.c='';del.textContent='Excluir'},3500);return}
+say('Excluindo...');rmFiles(i.fotos).then(function(){return sb.from('imoveis').delete().eq('id',i.id)}).then(function(x){if(x.error){say('Erro ao excluir: '+x.error.message);return}S=S.filter(function(y){return y.id!==i.id});say('Imóvel excluído.');fopts();list()})});
+ac.appendChild(del);row.appendChild(ac);ls.appendChild(row)})}
+function fld(lbl,el,w2){var d=mk('div',w2?'w2':'');var l=mk('label','',lbl);l.appendChild(el);d.appendChild(l);return d}
+function shrink(file){return new Promise(function(res){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),s=Math.max(W/im.width,H/im.height);x.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);c.toBlob(function(b){res(b)},'image/jpeg',.8)};im.onerror=function(){res(null)};im.src=rd.result};rd.onerror=function(){res(null)};rd.readAsDataURL(file)})}
+function startEdit(i){
+isNew=!i;
+edit=i?JSON.parse(JSON.stringify(i)):{id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now()),titulo:'',tipo:TIPOS[0],status:'Disponível',cidade:'',bairro:'',condominio:'',preco:'',area:'',terreno:'',quartos:'',suites:'',banheiros:'',vagas:'',piscina:false,tags:[],descricao:'',fotos:[]};
+edit.removed=[];edit.added=[];
+['preco','area','terreno','quartos','suites','banheiros','vagas'].forEach(function(k){if(edit[k]==null)edit[k]=''});edit.tags=edit.tags||[];edit.descricao=edit.descricao||'';edit.fotos=edit.fotos||[];
+fm.textContent='';var f=mk('div','fm');
+function tx(l,k,w2,kind,lst){var e=mk('input');e.type='text';if(kind==='n')e.inputMode='numeric';if(lst)e.setAttribute('list','dl-'+lst);var v=edit[k];e.value=v===''||v==null?'':v;e.oninput=function(){edit[k]=kind==='n'?num(e.value):e.value};return fld(l,e,w2)}
+f.appendChild(tx('Título','titulo',1));
+var tp=mk('select');opt(tp,TIPOS);tp.value=edit.tipo||TIPOS[0];tp.onchange=function(){edit.tipo=tp.value};f.appendChild(fld('Tipo',tp));
+var sx=mk('select');opt(sx,STS);sx.value=edit.status;sx.onchange=function(){edit.status=sx.value};f.appendChild(fld('Status',sx));
+f.appendChild(tx('Cidade','cidade',0,'','cidade'));f.appendChild(tx('Bairro','bairro',0,'','bairro'));
+f.appendChild(tx('Condomínio','condominio',1,'','condominio'));
+f.appendChild(tx('Valor em R$ (vazio = sob consulta)','preco',0,'n'));f.appendChild(tx('Área construída (m²)','area',0,'n'));
+f.appendChild(tx('Terreno (m²)','terreno',0,'n'));f.appendChild(tx('Quartos','quartos',0,'n'));
+f.appendChild(tx('Suítes','suites',0,'n'));f.appendChild(tx('Banheiros','banheiros',0,'n'));f.appendChild(tx('Vagas','vagas',0,'n'));
+var pc=mk('input');pc.type='checkbox';pc.checked=!!edit.piscina;pc.onchange=function(){edit.piscina=pc.checked};var pl=mk('label','ck');pl.appendChild(pc);pl.appendChild(document.createTextNode('Possui piscina'));var pw=mk('div','w2');pw.appendChild(pl);f.appendChild(pw);
+var tg=mk('input');tg.type='text';tg.value=edit.tags.join(', ');tg.oninput=function(){edit.tags=tg.value.split(',').map(function(s){return s.trim()}).filter(Boolean)};f.appendChild(fld('Tags (separe por vírgula: ex. Alto padrão, Gourmet, Pronto para morar)',tg,1));
+var ds=mk('textarea');ds.value=edit.descricao;ds.oninput=function(){edit.descricao=ds.value};f.appendChild(fld('Descrição',ds,1));
+var pm=mk('div','w2'),th=mk('div','th');
+function drawPh(){th.textContent='';edit.fotos.forEach(function(src,k){var c=mk('div');c.style.width='76px';var im=mk('img');im.src=src;im.style.cssText='width:76px;height:95px;object-fit:cover;display:block';c.appendChild(im);var r=mk('div');r.style.cssText='display:flex;gap:4px;margin-top:4px';
+if(k>0){var b1=mk('button','','Capa');b1.type='button';b1.onclick=function(){edit.fotos.unshift(edit.fotos.splice(k,1)[0]);drawPh()};r.appendChild(b1)}
+var b2=mk('button','','Remover');b2.type='button';b2.onclick=function(){var u=edit.fotos.splice(k,1)[0];if(edit.added.indexOf(u)>-1){edit.added.splice(edit.added.indexOf(u),1);rmFiles([u])}else edit.removed.push(u);drawPh()};r.appendChild(b2);c.appendChild(r);th.appendChild(c)})}
+var fi=mk('input');fi.type='file';fi.accept='image/*';fi.multiple=true;
+fi.onchange=async function(){var fl=[].slice.call(fi.files||[]);for(var k=0;k<fl.length&&edit.fotos.length<12;k++){say('Enviando foto '+(k+1)+' de '+fl.length+'...');var b=await shrink(fl[k]);if(!b)continue;var p=edit.id+'/'+Date.now()+'-'+k+'.jpg';var r=await sb.storage.from('imoveis').upload(p,b,{contentType:'image/jpeg',upsert:false});if(r.error){say('Erro no envio: '+r.error.message);continue}var u=sb.storage.from('imoveis').getPublicUrl(p).data.publicUrl;edit.fotos.push(u);edit.added.push(u)}fi.value='';say('');drawPh()};
+pm.appendChild(fld('Fotos (até 12; a primeira é a capa; recorte automático 4:5)',fi,1));pm.appendChild(th);drawPh();f.appendChild(pm);
+var ac=mk('div','w2');ac.style.cssText='display:flex;gap:8px';
+ac.appendChild(bt('Salvar imóvel','p',function(){
+if(!edit.titulo.trim()){say('Informe o título do imóvel.');return}
+var nn=function(v){return v===''||v==null?null:v};
+var row={titulo:edit.titulo.trim(),tipo:edit.tipo,status:edit.status,cidade:nn(edit.cidade),bairro:nn(edit.bairro),condominio:nn(edit.condominio),preco:nn(edit.preco),area:nn(edit.area),terreno:nn(edit.terreno),quartos:nn(edit.quartos),suites:nn(edit.suites),banheiros:nn(edit.banheiros),vagas:nn(edit.vagas),piscina:!!edit.piscina,tags:edit.tags,descricao:nn(edit.descricao),fotos:edit.fotos};
+say('Salvando...');
+var q=isNew?sb.from('imoveis').insert(Object.assign({id:edit.id},row)).select().single():sb.from('imoveis').update(row).eq('id',edit.id).select().single();
+q.then(function(x){if(x.error){say('Erro ao salvar: '+x.error.message);return}
+rmFiles(edit.removed);
+if(isNew)S.unshift(x.data);else{var k=S.findIndex(function(y){return y.id===x.data.id});if(k>-1)S[k]=x.data}
+fm.textContent='';edit=null;say('Imóvel salvo.');fopts();list()})}));
+ac.appendChild(bt('Cancelar','',function(){rmFiles(edit.added);fm.textContent='';edit=null;say('')}));f.appendChild(ac);fm.appendChild(f);f.scrollIntoView({behavior:'smooth',block:'nearest'})}
+load();
+}
+})();
+</script>
+</body>
+</html>
